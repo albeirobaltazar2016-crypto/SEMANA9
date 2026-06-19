@@ -1,0 +1,29 @@
+======================================================================
+PROCESO DE EJECUCIÓN Y RUTAS DEL SERVIDOR (NODE.JS)
+======================================================================
+
+Pregunta: ¿Qué ocurre cuando ejecutas 'node server.js'?
+Respuesta: 
+Node.js inicializa el entorno de ejecución de JavaScript en el lado del servidor y lee el archivo 'server.js'. Durante este proceso, se cargan los módulos requeridos (como Express), se configuran las rutas de la aplicación, y el servidor levanta un proceso activo que se "amarra" a un puerto específico de la máquina (por ejemplo, el puerto 3000) mediante el método .listen(), quedando en estado de escucha activa para recibir peticiones HTTP.
+
+----------------------------------------------------------------------
+
+Pregunta: ¿Qué mensaje aparece en la terminal?
+Respuesta: 
+Por lo general, aparece el mensaje personalizado que se haya programado dentro del callback de la función .listen(). 
+Ejemplo clásico: "Servidor corriendo en el puerto 3000" o "Servidor escuchando en http://localhost:3000". Este mensaje confirma visualmente que el servidor se inició con éxito y no se interrumpió por errores de sintaxis o de puertos ocupados.
+
+----------------------------------------------------------------------
+
+Pregunta: ¿Qué sucede cuando visitas la ruta '/estado'?
+Respuesta: 
+El navegador o el cliente que realiza la consulta (como Postman) envía una solicitud HTTP con el método GET a la dirección del servidor apuntando a esa ruta específica. El servidor intercepta la solicitud, ejecuta la función callback asociada a 'app.get("/estado", ...)' y devuelve una respuesta con un código de estado 200 OK y un cuerpo en formato JSON que contiene los datos del estado actual del sistema.
+
+Ejemplo de respuesta esperada de /estado:
+{
+  "estado": "Servidor funcionando",
+  "servicio": "API comunitaria"
+}
+
+======================================================================
+
